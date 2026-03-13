@@ -1,20 +1,16 @@
 from django.contrib import admin
 from django.urls import path
 from core.views import (
-    dashboard_data, 
-    scan_network, 
-    snmp_poll, 
-    dhcp_listen, 
-    simulate_auth_request, 
-    auth_device
+    dashboard_data,
+    device_list,
+    simulate_auth_request,
+    scan_network  # 记得把主动扫描加进来
 )
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/data/', dashboard_data),
-    path('api/scan/', scan_network),   # ARP
-    path('api/snmp/', snmp_poll),      # SNMP
-    path('api/dhcp/', dhcp_listen),    # DHCP
-    path('api/simulate_auth/', simulate_auth_request), # 认证模拟
-    path('api/auth/', auth_device),    # 简单控制
+    path('api/data/', dashboard_data, name='dashboard'),
+    path('api/devices/', device_list, name='device_list'),
+    path('api/auth/', simulate_auth_request, name='auth'),
+    path('api/scan/', scan_network, name='scan_network'), 
 ]
